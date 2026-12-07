@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Флеш-карточки по биологии: Происхождение и развитие жизни на Земле</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключение шрифта Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* 3D-анимация переворота флеш-карточки */
+    .perspective-container {
+      perspective: 1400px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    @media (min-width: 640px) {
+      .flashcard-inner {
+        min-height: 400px;
+      }
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Плавный переход для карточек разделов */
+    .section-card {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Скрытие скроллбара для горизонтального меню разделов */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Верхняя навигационная панель -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Логотип и возврат к выбору разделов -->
+        <button
+          id="homeLogoBtn"
+          type="button"
+          class="flex items-center gap-3 text-left group focus:outline-none"
+          title="К выбору разделов"
+        >
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+            <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-emerald-700 transition">
+              Биология: Флеш-карточки
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+              18 карточек
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            Происхождение жизни, Архей, Протерозой и Палеозой
+          </p>
+          </div>
+        </button>
+
+        <!-- Правые кнопки управления -->
+        <div class="flex items-center gap-2">
+          <button
+            id="backToSectionsBtn"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Все разделы</span>
+          </button>
+
+          <button
+            id="openResetModalBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 transition"
+            title="Сбросить прогресс изучения"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Сбросить прогресс</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Быстрое переключение между разделами вверху -->
+      <nav aria-label="Быстрый выбор раздела" class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button data-nav-section="menu" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white">
+          Обзор разделов
+        </button>
+        <button data-nav-section="origin" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-amber-50 hover:text-amber-800">
+          1. Происхождение жизни (7)
+        </button>
+        <button data-nav-section="archean" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-800">
+          2. Архей и протерозой (4)
+        </button>
+        <button data-nav-section="paleozoic" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800">
+          3. Палеозойская эра (7)
+        </button>
+        <button data-nav-section="all" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200/70">
+          Все карточки (18)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основная рабочая область -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ================= ЭКРАН 1: ВЫБОР РАЗДЕЛА ================= -->
+    <section id="sectionMenuView" class="space-y-6">
+      <!-- Общая сводка прогресса -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Выберите раздел для изучения
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Изучайте конспект пошагово: переворачивайте карточку, проверяйте себя и отмечайте уровень запоминания.
+            </p>
+          </div>
+
+          <!-- Мини-статистика по всему курсу -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Помню отлично: <strong id="globalWellCount">0</strong></span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/70">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span>Помню плохо: <strong id="globalPoorlyCount">0</strong></span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200/70">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span>Не помню: <strong id="globalDontCount">0</strong></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Общий прогресс-бар -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+            <span>Общий прогресс запоминания</span>
+            <span id="globalProgressPercent" class="font-bold text-slate-700">0% изучено (0 / 18)</span>
+          </div>
+
+          <!-- Мини-статистика по всему курсу -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Помню отлично: <strong id="globalWellCount">0</strong></span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/70">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span>Помню плохо: <strong id="globalPoorlyCount">0</strong></span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200/70">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span>Не помню: <strong id="globalDontCount">0</strong></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Общий прогресс-бар -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+            <span>Общий прогресс запоминания</span>
+            <span id="globalProgressPercent" class="font-bold text-slate-700">0% изучено (0 / 11)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+            <div id="globalBarWell" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+            <div id="globalBarPoorly" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%"></div>
+            <div id="globalBarDont" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сетка карточек разделов -->
+      <div id="sectionsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Карточки разделов рендерятся через JS -->
+      </div>
+
+      <!-- Карточка для изучения всех разделов подряд + кнопка повторения слабых карточек -->
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-emerald-300 mb-2">
+            Комплексная тренировка
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold">Все карточки конспекта (18 карточек)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Повторите подряд все вопросы по происхождению жизни, Архею, Протерозою и Палеозою.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+          <button
+            id="studyGlobalWeakBtn"
+            type="button"
+            class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-xs text-center"
+          >
+            Повторить трудные (<span id="globalWeakCountBtn">0</span>)
+          </button>
+          <button
+            id="startAllSectionsBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-xs text-center"
+          >
+            Учить все карточки →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЭКРАН 2: РЕЖИМ ИЗУЧЕНИЯ ФЛЕШ-КАРТОЧЕК ================= -->
+    <section id="studyView" class="hidden space-y-5">
+      <!-- Шапка активного раздела -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="studySectionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">
+                Раздел 1
+              </span>
+              <span id="studyModeFilterBadge" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900">
+                Повторение трудных карточек
+              </span>
+            </div>
+            <h2 id="studySectionTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+              Идеи и теории происхождения жизни
+            </h2>
+          </div>
+
+          <!-- Счетчик и навигация вперед/назад -->
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <button
+              id="prevCardBtn"
+              type="button"
+              class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 transition"
+              title="Предыдущая карточка (←)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs sm:text-sm font-bold text-slate-800 tabular-nums">
+              Карточка <span id="cardCounterCurrent">1</span> из <span id="cardCounterTotal">7</span>
+            </div>
+
+            <button
+              id="nextCardBtn"
+              type="button"
+              class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 transition"
+              title="Следующая карточка (→)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Индикатор прогресса по карточкам раздела (сегментированный) -->
+        <div id="sectionDotsBar" class="mt-3.5 pt-3 border-t border-slate-100 flex items-center gap-1.5">
+          <!-- Сегменты рендерятся через JS -->
+        </div>
+      </div>
+
+      <!-- Интерактивная 3D Флеш-карточка -->
+      <div class="perspective-container">
+        <div id="flashcardInner" class="flashcard-inner cursor-pointer select-none" role="button" tabindex="0" aria-label="Нажмите, чтобы перевернуть карточку">
+          
+          <!-- ЛИЦЕВАЯ СТОРОНА (ВОПРОС) -->
+          <div id="flashcardFront" class="flashcard-face bg-white rounded-3xl border-2 border-slate-200/90 shadow-sm hover:shadow-md hover:border-slate-300 transition-shadow p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                  <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                  Вопрос
+                </span>
+                <span id="cardCurrentStatusBadge" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+              </div>
+
+              <button
+                id="toggleHintBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 transition"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <span>Подсказка</span>
+              </button>
+            </div>
+
+            <!-- Текст вопроса по центру -->
+            <div class="my-auto py-6 text-center max-w-2xl mx-auto">
+              <p id="cardQuestionText" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
+                Загрузка вопроса...
+              </p>
+
+              <!-- Блок подсказки (появляется по нажатию) -->
+              <div id="cardHintBox" class="hidden mt-5 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs sm:text-sm text-amber-950 text-left">
+                <span class="font-bold text-amber-800">Подсказка: </span>
+                <span id="cardHintText"></span>
+              </div>
+            </div>
+
+            <!-- Нижняя подсказка для переворота -->
+            <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-400 pt-2 border-t border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Нажмите на карточку (или Пробел), чтобы увидеть ответ</span>
+            </div>
+          </div>
+
+          <!-- ОБОРОТНАЯ СТОРОНА (ОТВЕТ) -->
+          <div id="flashcardBack" class="flashcard-face flashcard-back bg-white rounded-3xl border-2 border-emerald-200/90 shadow-md p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                Ответ по конспекту
+              </span>
+              <span id="backTopicTag" class="text-xs font-semibold text-slate-400"></span>
+            </div>
+
+            <!-- Подробный ответ -->
+            <div class="my-auto py-5 max-w-2xl mx-auto w-full overflow-y-auto max-h-[260px]">
+              <p id="cardAnswerQuestionPreview" class="text-xs font-semibold text-slate-400 mb-2">
+                Вопрос
+              </p>
+              <div id="cardAnswerText" class="text-base sm:text-lg font-medium text-slate-800 leading-relaxed">
+                Загрузка ответа...
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-400 pt-2 border-t border-slate-100">
+              <span>Оцените, насколько хорошо вы запомнили ответ, кнопками ниже</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Блок кнопок самооценки запоминания (на русском языке) -->
+      <div id="ratingPanel" class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <p class="text-xs sm:text-sm font-bold text-slate-700">
+            Насколько хорошо вы помните ответ?
+          </p>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">
+            Клавиши: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">1</kbd>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">2</kbd>
+            <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">3</kbd>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Кнопка 1: Помню отлично -->
+          <button
+            id="rateWellBtn"
+            type="button"
+            class="group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 hover:bg-emerald-600 hover:border-emerald-600 text-emerald-900 hover:text-white active:scale-[0.99] transition shadow-2xs"
+          >
+            <div class="flex items-center gap-2 font-bold text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Помню отлично</span>
+            </div>
+            <span class="text-xs opacity-75 mt-0.5">Уверенный ответ</span>
+          </button>
+
+          <!-- Кнопка 2: Помню плохо -->
+          <button
+            id="ratePoorlyBtn"
+            type="button"
+            class="group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-amber-200 bg-amber-50/70 hover:bg-amber-500 hover:border-amber-500 text-amber-950 hover:text-white active:scale-[0.99] transition shadow-2xs"
+          >
+            <div class="flex items-center gap-2 font-bold text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Помню плохо</span>
+            </div>
+            <span class="text-xs opacity-75 mt-0.5">Нужно повторить</span>
+          </button>
+
+          <!-- Кнопка 3: Не помню -->
+          <button
+            id="rateDontBtn"
+            type="button"
+            class="group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-600 hover:border-rose-600 text-rose-950 hover:text-white active:scale-[0.99] transition shadow-2xs"
+          >
+            <div class="flex items-center gap-2 font-bold text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-600 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              <span>Не помню</span>
+            </div>
+            <span class="text-xs opacity-75 mt-0.5">Выучить заново</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЭКРАН 3: ИТОГИ ПРОХОЖДЕНИЯ РАЗДЕЛА ================= -->
+    <section id="summaryView" class="hidden">
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm max-w-2xl mx-auto text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+
+        <span id="summarySectionBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+          Раздел завершён
+        </span>
+        <h2 id="summaryTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Вы прошли все карточки раздела!
+        </h2>
+        <p id="summarySubtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+          Ниже приведена ваша статистика запоминания по этому разделу.
+        </p>
+
+        <!-- Статистика по трем кнопкам -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80">
+            <div id="summaryWellCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs font-bold text-emerald-900 mt-1">Помню отлично</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80">
+            <div id="summaryPoorlyCount" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</div>
+            <div class="text-xs font-bold text-amber-950 mt-1">Помню плохо</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200/80">
+            <div id="summaryDontCount" class="text-2xl sm:text-3xl font-extrabold text-rose-600">0</div>
+            <div class="text-xs font-bold text-rose-950 mt-1">Не помню</div>
+          </div>
+        </div>
+
+        <!-- Действия после завершения -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+          <button
+            id="repeatWeakBtn"
+            type="button"
+            class="hidden px-5 py-3 rounded-2xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white transition shadow-xs"
+          >
+            Повторить трудные карточки (<span id="summaryWeakCount">0</span>)
+          </button>
+
+          <button
+            id="restartSectionBtn"
+            type="button"
+            class="px-5 py-3 rounded-2xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white transition shadow-xs"
+          >
+            Пройти раздел заново
+          </button>
+
+          <button
+            id="summaryBackToSectionsBtn"
+            type="button"
+            class="px-5 py-3 rounded-2xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
+          >
+            К выбору разделов
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Модальное окно подтверждения сброса прогресса -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Сбросить весь прогресс?</h3>
+      <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+        Все ваши отметки («Помню отлично», «Помню плохо», «Не помню») по всем 18 карточкам будут очищены.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+        >
+          Отмена
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition"
+        >
+          Да, сбросить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="bg-white border-t border-slate-200/80 py-4 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Учебные флеш-карточки по биологии • Программа по конспекту</p>
+      <p>Управление с клавиатуры: Пробел — переворот, 1 / 2 / 3 — оценка, ← / → — навигация</p>
+    </div>
+  </footer>
+
+  <script>
+    // Описание 3 разделов конспекта (включая полный Палеозой по лекциям)
+    const SECTIONS = [
+      {
+        id: 'origin',
+        number: 'Раздел 1',
+        dateTag: '9.11 и 18.11.26',
+        title: 'Идеи и теории происхождения жизни',
+        description: 'Абиогенез и биогенез (Ф. Реди, Л. Пастер), креационизм (К. Линней), стационарное состояние, самозарождение, панспермия и теория Опарина — Холдейна.',
+        theme: 'amber'
+      },
+      {
+        id: 'archean',
+        number: 'Раздел 2',
+        dateTag: 'Криптозой',
+        title: 'Развитие жизни в архейскую и протерозойскую эры',
+        description: 'Деление на криптозой и фанерозой, события архейской эры (фотосинтез, число Пастера 1%, многоклеточность) и протерозоя («век медуз», эукариоты).',
+        theme: 'rose'
+      },
+      {
+        id: 'paleozoic',
+        number: 'Раздел 3',
+        dateTag: '570–248 млн лет',
+        title: 'Палеозойская эра (ранний и поздний палеозой)',
+        description: 'Ранний палеозой (кембрий, ордовик, силур) и поздний палеозой (девон, карбон, пермь): от кембрийского взрыва и выхода на сушу до массового вымирания.',
+        theme: 'emerald'
+      }
+    ];
+
+    // Полный набор из 18 флеш-карточек по конспекту
+    const FLASHCARDS = [
+      // === РАЗДЕЛ 1: Идеи и теории происхождения жизни (7 карточек) ===
+      {
+        id: 'c1',
+        section: 'origin',
+        topic: 'Идеи возникновения жизни',
+        question: 'В чем заключается разница между идеями абиогенеза и биогенеза?',
+        answer: '<strong>Абиогенез</strong> — это возникновение живого из неживого, а <strong>биогенез</strong> — возникновение живого только от живого (подтверждено работами <strong>Ф. Реди</strong> и <strong>Л. Пастера</strong>).',
+        hint: 'Сравните «живое от неживого» и «живое от живого».'
+      },
+      {
+        id: 'c2',
+        section: 'origin',
+        topic: 'Опыт Л. Пастера',
+        question: 'Что доказал Л. Пастер своим опытом с брожением?',
+        answer: 'Л. Пастер доказал <strong>невозможность самопроизвольного зарождения микроорганизмов</strong> в питательной среде без попадания спор извне, подтвердив принцип <strong>биогенеза</strong>.',
+        hint: 'Вспомните колбу с S-образным изогнутым горлышком и процесс брожения.'
+      },
+      {
+        id: 'c3',
+        section: 'origin',
+        topic: 'Креационизм',
+        question: 'В чем суть креационизма и кто из ученых упоминается в конспекте в связи с ним?',
+        answer: '<strong>Креационизм</strong> (в конспекте указан <strong>Карл Линней</strong>) утверждает, что разнообразие живых существ — результат творения Бога, и отрицает эволюцию.',
+        hint: 'Создатель системы классификации растений и животных.'
+      },
+      {
+        id: 'c4',
+        section: 'origin',
+        topic: 'Исторические и космические гипотезы',
+        question: 'В чем заключаются теория стационарного состояния, модель самопроизвольного зарождения и гипотеза панспермии?',
+        answer: '<strong>Теория стационарного состояния</strong> считает, что планета и жизнь существовали всегда; <strong>модель самопроизвольного зарождения</strong> предполагает «активное начало» в частицах вещества; <strong>гипотеза панспермии</strong> объясняет появление жизни переносом «зародышей жизни» из космоса.',
+        hint: 'Три взгляда: «всегда», «активное начало» и «из космоса».'
+      },
+      {
+        id: 'c5',
+        section: 'origin',
+        topic: 'Однократное происхождение',
+        question: 'Что утверждает модель случайного, однократного происхождения жизни?',
+        answer: 'Согласно этой модели, однажды на Земле случайно появилась <strong>первичная живая молекула</strong>, и это произошло <strong>один единственный раз</strong>.',
+        hint: 'Ключевой признак — уникальность и случайность события.'
+      },
+      {
+        id: 'c6',
+        section: 'origin',
+        topic: 'Теория Опарина — Холдейна (этапы 1–3)',
+        question: 'Каковы первые три этапа гипотезы биохимической эволюции (теории Опарина — Холдейна)?',
+        answer: '1) Возникновение <strong>первичной восстановительной атмосферы</strong>;<br>2) <strong>Синтез низкомолекулярных органических соединений</strong> из газов атмосферы;<br>3) <strong>Абиогенный синтез белков и нуклеиновых кислот</strong>.',
+        hint: 'От газов и простых молекул к биополимерам.'
+      },
+      {
+        id: 'c7',
+        section: 'origin',
+        topic: 'Теория Опарина — Холдейна (этапы 4–6)',
+        question: 'Каковы заключительные этапы теории Опарина — Холдейна?',
+        answer: '4) Появление <strong>биологической мембраны и коацерватов</strong>;<br>5) Возникновение <strong>протоклеток и генетического кода</strong>;<br>6) Появление <strong>первых организмов (анаэробных, гетеротрофных)</strong>.',
+        hint: 'Коацерваты, протоклетки, генетический код и первые организмы.'
+      },
+
+      // === РАЗДЕЛ 2: Архей и протерозой (4 карточки) ===
+      {
+        id: 'c8',
+        section: 'archean',
+        topic: 'Эоны Земли',
+        question: 'На какие два эона делится история Земли и какие эры в них входят?',
+        answer: 'История Земли делится на <strong>криптозой</strong> («скрытая жизнь» — <strong>архей и протерозой</strong>) и <strong>фанерозой</strong> («явная жизнь» — <strong>палеозой, мезозой, кайнозой</strong>).',
+        hint: '«Скрытая жизнь» и «явная жизнь».'
+      },
+      {
+        id: 'c9',
+        section: 'archean',
+        topic: 'Архейская эра',
+        question: 'Какие главные события произошли в архейскую эру (3,5–2,6 млрд лет назад)?',
+        answer: 'Появились первые <strong>прокариоты (бактерии)</strong> с анаэробным дыханием и <strong>цианобактерии</strong> (сине-зеленые водоросли); около 3 млрд лет назад возник <strong>фотосинтез</strong>, накопился кислород, образовался <strong>озоновый экран</strong> (при числе Пастера 1%), возникли <strong>аэробное дыхание, половой процесс, колонии и предковая многоклеточность</strong>.',
+        hint: 'Бактерии, фотосинтез, кислород, озоновый экран и многоклеточность.'
+      },
+      {
+        id: 'c10',
+        section: 'archean',
+        topic: 'Число Пастера',
+        question: 'При каком значении числа Пастера возник озоновый экран в архее?',
+        answer: 'Озоновый экран возник при достижении <strong>числа Пастера — 1%</strong>.',
+        hint: 'Небольшой процент от современного уровня кислорода.'
+      },
+      {
+        id: 'c11',
+        section: 'archean',
+        topic: 'Протерозойская эра',
+        question: 'Какие события характерны для протерозойской эры (2,6 млрд – 570 млн лет назад)?',
+        answer: '<strong>Образование почвы</strong>, <strong>«век медуз»</strong>, расцвет бактерий и зеленых водорослей, <strong>появление эукариот</strong>, губок и плоских червей, <strong>образование рифов</strong> и появление <strong>кольчатых червей</strong>.',
+        hint: 'Эукариоты, «век медуз», почва, рифы, губки, плоские и кольчатые черви.'
+      },
+
+      // === РАЗДЕЛ 3: Палеозойская эра (7 карточек — вся информация по лекциям) ===
+      {
+        id: 'c12',
+        section: 'paleozoic',
+        topic: 'Палеозой: структура эры',
+        question: 'Каковы хронологические рамки палеозойской эры и на какие части и периоды она делится?',
+        answer: 'Палеозой длился <strong>570–248 млн лет назад</strong>.<br>• <strong>Ранний палеозой:</strong> кембрий, ордовик, силур.<br>• <strong>Поздний палеозой:</strong> девон, карбон (каменноугольный), пермь.',
+        hint: 'Всего 6 периодов: по 3 в раннем и позднем палеозое.'
+      },
+      {
+        id: 'c13',
+        section: 'paleozoic',
+        topic: 'Ранний палеозой • Кембрий',
+        question: 'Какие события произошли в кембрийском периоде (570–500 млн лет назад) согласно конспекту?',
+        answer: '1) <strong>Кембрийский взрыв</strong>; 2) возникли и исчезли <strong>трилобиты</strong>; 3) уменьшение рифов; 4) появление <strong>минеральных скелетов</strong>; 5) развитие <strong>брахиопод, моллюсков, губок, кишечнополостных, всех типов червей</strong>; 6) появление <strong>членистоногих</strong>; 7) развитие панцирей у плавающих; 8) появление <strong>примитивных высших растений</strong>; 9) возникновение <strong>билатеральной (двусторонней) симметрии</strong>; 10) <strong>«гонка вооружений»</strong> между хищниками и жертвами; 11) увеличение размеров; 12) свободные экологические ниши; 13) зарождение <strong>хрящевых рыб</strong>; 14) появление <strong>хордовых</strong>.',
+        hint: '«Кембрийский взрыв», трилобиты, минеральные скелеты, «гонка вооружений» и хордовые.'
+      },
+      {
+        id: 'c14',
+        section: 'paleozoic',
+        topic: 'Ранний палеозой • Ордовик',
+        question: 'Что характерно для ордовикского периода (500–438 млн лет назад)?',
+        answer: '1) Развитие <strong>зеленых водорослей</strong>; 2) возрастание <strong>бесчелюстных панцирных рыб</strong>; 3) расцвет <strong>двустворчатых моллюсков</strong>; 4) расцвет <strong>иглокожих</strong>; 5) появление <strong>ракоскорпионов</strong>; 6) появление наземных растений (<strong>псилофитов</strong>).',
+        hint: 'Псилофиты, ракоскорпионы, бесчелюстные панцирные рыбы, двустворчатые и иглокожие.'
+      },
+      {
+        id: 'c15',
+        section: 'paleozoic',
+        topic: 'Ранний палеозой • Силур',
+        question: 'Какие главные события произошли в силурийском периоде (438–408 млн лет назад)?',
+        answer: '1) Отложение <strong>известняков</strong>; 2) расселение <strong>псилофитов</strong> по берегам водоемов («родственники» мхов); 3) изобилие рыб; 4) появление <strong>челюстных рыб</strong>; 5) распространение <strong>головоногих</strong>; 6) <strong>выход животных на сушу</strong> (ракоскорпионы); 7) в конце силура появились <strong>сосудистые растения</strong>.',
+        hint: 'Челюстные рыбы, выход ракоскорпионов на сушу, сосудистые растения в конце периода.'
+      },
+      {
+        id: 'c16',
+        section: 'paleozoic',
+        topic: 'Поздний палеозой • Девон',
+        question: 'Какие события отмечены в девонском периоде (408–360 млн лет назад)?',
+        answer: '• <strong>«Век рыб»</strong> (расцвет рыб);<br>• <strong>вымирание трилобитов</strong>;<br>• появление <strong>аммонитов</strong> (родственник наутилуса);<br>• появились <strong>папоротникообразные</strong>;<br>• развитие <strong>почвы</strong>;<br>• появление <strong>клещей и пауков</strong>;<br>• ближе к концу появились первые земноводные — <strong>ихтиостеги</strong>.',
+        hint: '«Век рыб», вымирание трилобитов, аммониты, папоротникообразные, клещи и пауки, ихтиостеги.'
+      },
+      {
+        id: 'c17',
+        section: 'paleozoic',
+        topic: 'Поздний палеозой • Карбон',
+        question: 'Каковы главные особенности каменноугольного периода — карбона (360–285 млн лет назад)?',
+        answer: '• Образовались <strong>залежи угля и торфа</strong>;<br>• климат <strong>теплый и влажный</strong>;<br>• <strong>гигантские папоротники</strong>;<br>• <strong>век земноводных и насекомых</strong>;<br>• появились <strong>стегоцефалы</strong>.',
+        hint: 'Уголь и торф, теплый влажный климат, гигантские папоротники, земноводные, насекомые и стегоцефалы.'
+      },
+      {
+        id: 'c18',
+        section: 'paleozoic',
+        topic: 'Поздний палеозой • Пермь',
+        question: 'Какие изменения и события произошли в пермском периоде (285–248 млн лет назад)?',
+        answer: '• <strong>Поднятие суши</strong>;<br>• становилось <strong>холоднее и суше</strong>;<br>• отмечено <strong>господство водорослей</strong>;<br>• появление <strong>рептилий</strong>;<br>• <strong>внутреннее оплодотворение</strong>;<br>• появились <strong>семенные папоротники</strong>;<br>• в конце <strong>вымерло 95% организмов</strong>.',
+        hint: 'Холоднее и суше, рептилии, внутреннее оплодотворение, семенные папоротники и вымирание 95% видов.'
+      }
+    ];
+
+    // Цветовые темы для разделов
+    const THEME_STYLES = {
+      amber: {
+        border: 'border-amber-200/90 hover:border-amber-400',
+        topBar: 'bg-amber-500',
+        badge: 'bg-amber-100 text-amber-900',
+        btn: 'bg-amber-500 hover:bg-amber-600 text-slate-950'
+      },
+      rose: {
+        border: 'border-rose-200/90 hover:border-rose-400',
+        topBar: 'bg-rose-500',
+        badge: 'bg-rose-100 text-rose-800',
+        btn: 'bg-rose-600 hover:bg-rose-700 text-white'
+      },
+      emerald: {
+        border: 'border-emerald-200/90 hover:border-emerald-400',
+        topBar: 'bg-emerald-500',
+        badge: 'bg-emerald-100 text-emerald-800',
+        btn: 'bg-emerald-600 hover:bg-emerald-700 text-white'
+      }
+    };
+
+    const STORAGE_KEY = 'bio_evolution_flashcards_ratings_v3_paleozoic';
+    let ratings = {};
+    let currentView = 'menu';
+    let activeSectionId = null;
+    let studyQueue = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let isWeakOnlySession = false;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            ratings = parsed;
+          }
+        }
+      } catch (err) {
+        ratings = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ratings));
+      } catch (err) {
+        // Игнорируем ошибки доступа к localStorage при ограничениях среды
+      }
+    }
+
+    function getCardsBySection(sectionId) {
+      if (sectionId === 'all') return FLASHCARDS;
+      return FLASHCARDS.filter(card => card.section === sectionId);
+    }
+
+    function getStats(cards) {
+      let well = 0;
+      let poorly = 0;
+      let dont = 0;
+      cards.forEach(card => {
+        const r = ratings[card.id];
+        if (r === 'well') well++;
+        else if (r === 'poorly') poorly++;
+        else if (r === 'dont') dont++;
+      });
+      return {
+        total: cards.length,
+        well,
+        poorly,
+        dont,
+        unseen: cards.length - (well + poorly + dont)
+      };
+    }
+
+    function updateTopNav() {
+      const backBtn = document.getElementById('backToSectionsBtn');
+      const activeNavTarget = currentView === 'menu' ? 'menu' : (activeSectionId || 'all');
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        const isMatch = tab.dataset.navSection === activeNavTarget;
+        if (isMatch) {
+          tab.classList.remove('bg-slate-100', 'text-slate-600');
+          tab.classList.add('bg-slate-900', 'text-white');
+        } else {
+          tab.classList.add('bg-slate-100', 'text-slate-600');
+          tab.classList.remove('bg-slate-900', 'text-white');
+        }
+      });
+
+      if (currentView === 'menu') {
+        backBtn.classList.add('hidden');
+      } else {
+        backBtn.classList.remove('hidden');
+      }
+    }
+
+    // Переключение между экранами ('menu' | 'study' | 'summary')
+    function setView(viewName) {
+      currentView = viewName;
+      document.getElementById('sectionMenuView').classList.toggle('hidden', viewName !== 'menu');
+      document.getElementById('studyView').classList.toggle('hidden', viewName !== 'study');
+      document.getElementById('summaryView').classList.toggle('hidden', viewName !== 'summary');
+      updateTopNav();
+    }
+
+    // Рендер главного экрана выбора разделов
+    function renderSectionMenu() {
+      const globalStats = getStats(FLASHCARDS);
+      document.getElementById('globalWellCount').textContent = globalStats.well;
+      document.getElementById('globalPoorlyCount').textContent = globalStats.poorly;
+      document.getElementById('globalDontCount').textContent = globalStats.dont;
+
+      const studiedCount = globalStats.well + globalStats.poorly + globalStats.dont;
+      const pct = Math.round((studiedCount / globalStats.total) * 100);
+      document.getElementById('globalProgressPercent').textContent = `${pct}% изучено (${studiedCount} / ${globalStats.total})`;
+
+      document.getElementById('globalBarWell').style.width = `${(globalStats.well / globalStats.total) * 100}%`;
+      document.getElementById('globalBarPoorly').style.width = `${(globalStats.poorly / globalStats.total) * 100}%`;
+      document.getElementById('globalBarDont').style.width = `${(globalStats.dont / globalStats.total) * 100}%`;
+
+      // Кнопка повторения всех трудных карточек
+      const weakTotal = globalStats.poorly + globalStats.dont;
+      const globalWeakBtn = document.getElementById('studyGlobalWeakBtn');
+      if (weakTotal > 0) {
+        globalWeakBtn.classList.remove('hidden');
+        document.getElementById('globalWeakCountBtn').textContent = weakTotal;
+      } else {
+        globalWeakBtn.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('sectionsGrid');
+      grid.innerHTML = SECTIONS.map(sec => {
+        const cards = getCardsBySection(sec.id);
+        const stats = getStats(cards);
+        const theme = THEME_STYLES[sec.theme];
+        const weakCount = stats.poorly + stats.dont;
+
+        const wWell = (stats.well / stats.total) * 100;
+        const wPoorly = (stats.poorly / stats.total) * 100;
+        const wDont = (stats.dont / stats.total) * 100;
+
+        return `
+          <article class="section-card bg-white rounded-3xl border ${theme.border} shadow-xs hover:shadow-md overflow-hidden flex flex-col">
+            <div class="h-1.5 w-full ${theme.topBar}"></div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold ${theme.badge}">
+                      ${sec.number}
+                    </span>
+                    <span class="text-xs font-medium text-slate-400">${sec.dateTag}</span>
+                  </div>
+                  <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                    ${stats.total} карт.
+                  </span>
+                </div>
+
+                <h2 class="text-lg font-extrabold text-slate-900 leading-snug">
+                  ${sec.title}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                  ${sec.description}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <!-- Мини-индикаторы статусов -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold mb-2">
+                  <div class="flex items-center gap-3">
+                    <span class="text-emerald-700">Отлично: ${stats.well}</span>
+                    <span class="text-amber-700">Плохо: ${stats.poorly}</span>
+                    <span class="text-rose-700">Не помню: ${stats.dont}</span>
+                  </div>
+                  <span class="text-slate-400">Осталось: ${stats.unseen}</span>
+                </div>
+
+                <!-- Прогресс-бар раздела -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden flex mb-4">
+                  <div class="bg-emerald-500 h-full transition-all duration-300" style="width: ${wWell}%"></div>
+                  <div class="bg-amber-400 h-full transition-all duration-300" style="width: ${wPoorly}%"></div>
+                  <div class="bg-rose-500 h-full transition-all duration-300" style="width: ${wDont}%"></div>
+                </div>
+
+                <!-- Кнопки запуска раздела -->
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-start-section="${sec.id}"
+                    class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold ${theme.btn} transition shadow-2xs text-center"
+                  >
+                    ${stats.well + stats.poorly + stats.dont > 0 ? 'Продолжить / Учить раздел' : 'Начать изучение'}
+                  </button>
+
+                  ${weakCount > 0 ? `
+                    <button
+                      type="button"
+                      data-repeat-section-weak="${sec.id}"
+                      title="Повторить карточки, отмеченные как «Помню плохо» или «Не помню»"
+                      class="py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition shrink-0"
+                    >
+                      Трудные (${weakCount})
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Запуск изучения выбранного раздела
+    function startSectionStudy(sectionId, weakOnly = false) {
+      activeSectionId = sectionId;
+      isWeakOnlySession = weakOnly;
+
+      let cards = getCardsBySection(sectionId);
+      if (weakOnly) {
+        const weakCards = cards.filter(c => ratings[c.id] === 'poorly' || ratings[c.id] === 'dont');
+        if (weakCards.length > 0) {
+          cards = weakCards;
+        } else {
+          isWeakOnlySession = false;
+        }
+      }
+
+      studyQueue = cards;
+      currentIndex = 0;
+      isFlipped = false;
+
+      // Настройка заголовка раздела
+      const secObj = SECTIONS.find(s => s.id === sectionId);
+      const badgeEl = document.getElementById('studySectionBadge');
+      const titleEl = document.getElementById('studySectionTitle');
+      const modeFilterBadge = document.getElementById('studyModeFilterBadge');
+
+      if (secObj) {
+        const theme = THEME_STYLES[secObj.theme];
+        badgeEl.className = `inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold ${theme.badge}`;
+        badgeEl.textContent = `${secObj.number} • ${secObj.dateTag}`;
+        titleEl.textContent = secObj.title;
+      } else {
+        badgeEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-800 text-white';
+        badgeEl.textContent = 'Все разделы';
+        titleEl.textContent = 'Происхождение жизни, Архей, Протерозой и Палеозой';
+      }
+
+      modeFilterBadge.classList.toggle('hidden', !isWeakOnlySession);
+
+      setView('study');
+      renderCurrentFlashcard();
+    }
+
+    // Отрисовка текущей флеш-карточки
+    function renderCurrentFlashcard() {
+      const card = studyQueue[currentIndex];
+      if (!card) return;
+
+      const flashcardInner = document.getElementById('flashcardInner');
+      isFlipped = false;
+      flashcardInner.classList.remove('is-flipped');
+
+      // Счетчики и кнопки навигации
+      document.getElementById('cardCounterCurrent').textContent = currentIndex + 1;
+      document.getElementById('cardCounterTotal').textContent = studyQueue.length;
+      document.getElementById('prevCardBtn').disabled = currentIndex === 0;
+      document.getElementById('nextCardBtn').disabled = currentIndex === studyQueue.length - 1;
+
+      // Сегменты прогресса по карточкам текущей сессии
+      const dotsBar = document.getElementById('sectionDotsBar');
+      dotsBar.innerHTML = studyQueue.map((item, idx) => {
+        const st = ratings[item.id];
+        let colorClass = 'bg-slate-200';
+        if (st === 'well') colorClass = 'bg-emerald-500';
+        else if (st === 'poorly') colorClass = 'bg-amber-400';
+        else if (st === 'dont') colorClass = 'bg-rose-500';
+
+        const activeRing = idx === currentIndex ? 'ring-2 ring-slate-900 ring-offset-1 scale-y-125' : 'opacity-80 hover:opacity-100';
+        return `<button type="button" data-jump-idx="${idx}" title="Карточка ${idx + 1}" class="h-2 flex-1 rounded-full transition-all ${colorClass} ${activeRing}"></button>`;
+      }).join('');
+
+      // Лицевая сторона: вопрос, подсказка и текущий статус
+      document.getElementById('cardQuestionText').textContent = card.question;
+      document.getElementById('cardHintText').textContent = card.hint;
+      document.getElementById('cardHintBox').classList.add('hidden');
+
+      const statusBadge = document.getElementById('cardCurrentStatusBadge');
+      const currentStatus = ratings[card.id];
+      if (currentStatus === 'well') {
+        statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+        statusBadge.textContent = 'Помню отлично';
+      } else if (currentStatus === 'poorly') {
+        statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900';
+        statusBadge.textContent = 'Помню плохо';
+      } else if (currentStatus === 'dont') {
+        statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800';
+        statusBadge.textContent = 'Не помню';
+      } else {
+        statusBadge.className = 'hidden';
+      }
+
+      // Оборотная сторона: тема и ответ
+      document.getElementById('backTopicTag').textContent = card.topic;
+      document.getElementById('cardAnswerQuestionPreview').textContent = card.question;
+      document.getElementById('cardAnswerText').innerHTML = card.answer;
+    }
+
+    // Переворот карточки
+    function toggleFlipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('flashcardInner').classList.toggle('is-flipped', isFlipped);
+    }
+
+    // Оценка карточки пользователем и переход к следующей
+    function rateCurrentCard(ratingValue) {
+      const card = studyQueue[currentIndex];
+      if (!card) return;
+
+      ratings[card.id] = ratingValue;
+      saveProgress();
+
+      if (currentIndex < studyQueue.length - 1) {
+        currentIndex++;
+        renderCurrentFlashcard();
+      } else {
+        showSectionSummary();
+      }
+    }
+
+    // Показ итогового экрана после прохождения раздела
+    function showSectionSummary() {
+      const stats = getStats(studyQueue);
+      const secObj = SECTIONS.find(s => s.id === activeSectionId);
+
+      const badge = document.getElementById('summarySectionBadge');
+      const title = document.getElementById('summaryTitle');
+
+      if (secObj) {
+        const theme = THEME_STYLES[secObj.theme];
+        badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold mb-2 ${theme.badge}`;
+        badge.textContent = `${secObj.number}: ${secObj.title}`;
+      } else {
+        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold mb-2 bg-slate-800 text-white';
+        badge.textContent = 'Все карточки конспекта';
+      }
+
+      title.textContent = isWeakOnlySession
+        ? 'Повторение трудных карточек завершено!'
+        : 'Вы прошли все карточки раздела!';
+
+      document.getElementById('summaryWellCount').textContent = stats.well;
+      document.getElementById('summaryPoorlyCount').textContent = stats.poorly;
+      document.getElementById('summaryDontCount').textContent = stats.dont;
+
+      const weakCount = stats.poorly + stats.dont;
+      const repeatWeakBtn = document.getElementById('repeatWeakBtn');
+      if (weakCount > 0) {
+        repeatWeakBtn.classList.remove('hidden');
+        document.getElementById('summaryWeakCount').textContent = weakCount;
+      } else {
+        repeatWeakBtn.classList.add('hidden');
+      }
+
+      setView('summary');
+    }
+
+    // === ОБРАБОТЧИКИ СОБЫТИЙ ===
+
+    // Навигация в шапке
+    document.getElementById('homeLogoBtn').addEventListener('click', () => {
+      renderSectionMenu();
+      setView('menu');
+    });
+
+    document.getElementById('backToSectionsBtn').addEventListener('click', () => {
+      renderSectionMenu();
+      setView('menu');
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.navSection;
+        if (target === 'menu') {
+          renderSectionMenu();
+          setView('menu');
+        } else {
+          startSectionStudy(target, false);
+        }
+      });
+    });
+
+    // Клики на экране выбора разделов
+    document.getElementById('sectionsGrid').addEventListener('click', (e) => {
+      const startBtn = e.target.closest('[data-start-section]');
+      if (startBtn) {
+        startSectionStudy(startBtn.dataset.startSection, false);
+        return;
+      }
+
+      const weakBtn = e.target.closest('[data-repeat-section-weak]');
+      if (weakBtn) {
+        startSectionStudy(weakBtn.dataset.repeatSectionWeak, true);
+      }
+    });
+
+    document.getElementById('startAllSectionsBtn').addEventListener('click', () => {
+      startSectionStudy('all', false);
+    });
+
+    document.getElementById('studyGlobalWeakBtn').addEventListener('click', () => {
+      startSectionStudy('all', true);
+    });
+
+    // Переворот карточки по клику (кроме клика по кнопке подсказки)
+    document.getElementById('flashcardInner').addEventListener('click', (e) => {
+      if (e.target.closest('#toggleHintBtn')) return;
+      toggleFlipCard();
+    });
+
+    // Показ / скрытие подсказки
+    document.getElementById('toggleHintBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('cardHintBox').classList.toggle('hidden');
+    });
+
+    // Кнопки навигации вперед / назад и прыжок по сегментам
+    document.getElementById('prevCardBtn').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentFlashcard();
+      }
+    });
+
+    document.getElementById('nextCardBtn').addEventListener('click', () => {
+      if (currentIndex < studyQueue.length - 1) {
+        currentIndex++;
+        renderCurrentFlashcard();
+      }
+    });
+
+    document.getElementById('sectionDotsBar').addEventListener('click', (e) => {
+      const dot = e.target.closest('[data-jump-idx]');
+      if (dot) {
+        currentIndex = Number(dot.dataset.jumpIdx);
+        renderCurrentFlashcard();
+      }
+    });
+
+    // Три кнопки самооценки
+    document.getElementById('rateWellBtn').addEventListener('click', () => rateCurrentCard('well'));
+    document.getElementById('ratePoorlyBtn').addEventListener('click', () => rateCurrentCard('poorly'));
+    document.getElementById('rateDontBtn').addEventListener('click', () => rateCurrentCard('dont'));
+
+    // Кнопки на итоговом экране
+    document.getElementById('repeatWeakBtn').addEventListener('click', () => {
+      startSectionStudy(activeSectionId, true);
+    });
+
+    document.getElementById('restartSectionBtn').addEventListener('click', () => {
+      startSectionStudy(activeSectionId, false);
+    });
+
+    document.getElementById('summaryBackToSectionsBtn').addEventListener('click', () => {
+      renderSectionMenu();
+      setView('menu');
+    });
+
+    // Модальное окно сброса прогресса
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('openResetModalBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      ratings = {};
+      saveProgress();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+
+      if (currentView === 'menu') {
+        renderSectionMenu();
+      } else if (currentView === 'study') {
+        renderCurrentFlashcard();
+      } else {
+        renderSectionMenu();
+        setView('menu');
+      }
+    });
+
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      }
+    });
+
+    // Управление с клавиатуры
+    document.addEventListener('keydown', (e) => {
+      if (!resetModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+        }
+        return;
+      }
+
+      if (currentView !== 'study') return;
+
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        toggleFlipCard();
+      } else if (e.key === '1') {
+        rateCurrentCard('well');
+      } else if (e.key === '2') {
+        rateCurrentCard('poorly');
+      } else if (e.key === '3') {
+        rateCurrentCard('dont');
+      } else if (e.key === 'ArrowLeft') {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderCurrentFlashcard();
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (currentIndex < studyQueue.length - 1) {
+          currentIndex++;
+          renderCurrentFlashcard();
+        }
+      }
+    });
+
+    // Инициализация приложения
+    loadProgress();
+    renderSectionMenu();
+    setView('menu');
+  </script>
+</body>
+</html>
